@@ -31,7 +31,7 @@ const Portfolio = () => {
     const getMyProjects = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4000/api/v1/project/getall",
+          "https://myshowcase-backend-muy8.onrender.com/api/v1/project/getall",
           { withCredentials: true },
         );
         setProjects(data.projects);

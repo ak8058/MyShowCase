@@ -25,7 +25,7 @@ const Hero = () => {
     const getMyProfile = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4000/api/v1/user/portfolio/me",
+          "https://myshowcase-backend-muy8.onrender.com/api/v1/user/portfolio/me",
           { withCredentials: true },
         );
         setUser(data.user);
