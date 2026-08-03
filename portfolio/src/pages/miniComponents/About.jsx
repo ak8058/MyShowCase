@@ -26,7 +26,7 @@ const About = () => {
           </p>
 
           <p className="text-gray-200 text-sm md:text-base leading-loose font-light">
-            My name is Er. Anil Kumar. I am a professional and enthusiastic
+            My name is Anil Kumar. I am a professional and enthusiastic
             programmer in my daily life. I am a quick learner with a
             self-learning attitude. I love to learn and explore new technologies
             and am passionate about problem-solving. I love almost all the
