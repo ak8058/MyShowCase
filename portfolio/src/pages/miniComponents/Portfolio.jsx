@@ -15,7 +15,6 @@ const Portfolio = () => {
   const [viewAll, setViewAll] = useState(false);
   const [projects, setProjects] = useState([]);
 
-  
   useEffect(() => {
     if (window.location.hash === "#projects") {
       const element = document.getElementById("projects");
