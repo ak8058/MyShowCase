@@ -83,7 +83,7 @@ const projectSlice = createSlice({
     },
   },
 });
-const base_url = "http://localhost:4000";
+const base_url = "https://myshowcase-backend-muy8.onrender.com";
 export const getAllProjects = () => async (dispatch) => {
   dispatch(projectSlice.actions.getAllProjectsRequest());
   try {

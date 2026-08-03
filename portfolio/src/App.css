@@ -3,6 +3,9 @@
 .dancing_text {
   font-family: "Dancing Script", cursive;
 }
+html {
+  scroll-behavior: smooth;
+}
 ::-webkit-scrollbar {
   width: 15px;
 }

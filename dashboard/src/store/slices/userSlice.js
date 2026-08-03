@@ -109,7 +109,7 @@ const userSlice = createSlice({
   },
 });
 
-const base_url = "http://localhost:4000";
+const base_url = "https://myshowcase-backend-muy8.onrender.com";
 export const login = (email, password) => async (dispatch) => {
   dispatch(userSlice.actions.loginRequest());
   try {

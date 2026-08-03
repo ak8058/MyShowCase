@@ -1,4 +1,5 @@
 import React from "react";
+import Navbar from "./miniComponents/Navbar";
 import Hero from "./miniComponents/Hero";
 import Timeline from "./miniComponents/Timeline";
 import Skills from "./miniComponents/Skills";
@@ -10,16 +11,36 @@ import Contact from "./miniComponents/Contact";
 
 const Home = () => {
   return (
-    <article className="w-full mx-auto max-w-[1100px] px-4 sm:px-6 md:px-8 mt-10 sm:mt-16 md:mt-20 lg:mt-20 flex flex-col gap-16 sm:gap-20 md:gap-24 lg:gap-26 pb-24 overflow-hidden md:overflow-visible">
-      <Hero />
-      <Timeline />
-      <About />
-      <Skills />
-      <div id="projects" className="w-full scroll-mt-10">
-        <Portfolio />
+    <article className="w-[80%] mx-auto pt-24 sm:pt-28 pb-24 overflow-hidden md:overflow-visible relative">
+      <Navbar />
+
+      <div className="mb-16 sm:mb-24">
+        <Hero />
       </div>
-      <MyApps />
-      <Contact />
+
+      <div className="flex flex-col gap-16 sm:gap-20 md:gap-24 lg:gap-26">
+        <div id="about" className="scroll-mt-24">
+          <About />
+        </div>
+
+        <div id="timeline" className="scroll-mt-24">
+          <Timeline />
+        </div>
+
+        <div id="skills" className="scroll-mt-24">
+          <Skills />
+        </div>
+
+        <div id="projects" className="w-full scroll-mt-24">
+          <Portfolio />
+        </div>
+
+        <MyApps />
+
+        <div id="contact" className="scroll-mt-24">
+          <Contact />
+        </div>
+      </div>
     </article>
   );
 };
