@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Cpu, Sparkles } from "lucide-react";
 import axios from "axios";
 
 const Skills = () => {
   const [skills, setSkills] = useState([]);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     const getMySkills = async () => {
@@ -21,51 +21,59 @@ const Skills = () => {
     getMySkills();
   }, []);
 
+  const extendedSkills =
+    skills.length > 0 && skills.length < 8
+      ? [...skills, ...skills, ...skills, ...skills]
+      : [...skills, ...skills];
+
   return (
-    <div className="w-full max-w-6xl mx-auto py-12 px-4 sm:px-6 relative overflow-hidden">
+    <div id="skills" className="relative w-full py-12 lg:py-20">
+      {/* MOBILE/TABLET HEADING: Center aligned */}
+      <div className="flex lg:hidden items-center justify-center gap-3 mb-10 w-full px-4">
+        <div className="h-[2px] w-12 bg-gradient-to-r from-transparent to-[#1a1443]"></div>
+        <span className="bg-[#1a1443] text-white px-5 py-2 text-sm font-semibold tracking-wider rounded-md shadow-md uppercase">
+          SKILLS
+        </span>
+        <div className="h-[2px] w-12 bg-gradient-to-l from-transparent to-[#1a1443]"></div>
+      </div>
+
+      {/* DESKTOP RIGHT SIDE VERTICAL TEXT */}
+      <div className="hidden lg:flex flex-col items-center absolute top-1/2 -translate-y-1/2 -right-8 xl:-right-12 z-20">
+        <span className="bg-[#1a1443] w-fit text-white rotate-90 p-2 px-5 text-base font-semibold tracking-wider rounded-md mb-12 shadow-lg">
+          SKILLS
+        </span>
+        <span className="h-32 w-[2px] bg-[#1a1443]"></span>
+      </div>
+
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] h-[350px] bg-emerald-500/5 blur-[140px] rounded-full pointer-events-none" />
 
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center mb-16"
+      <div
+        className="w-full overflow-hidden relative py-4"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
       >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-emerald-400 text-xs font-semibold uppercase tracking-widest mb-4 backdrop-blur-md">
-          <Cpu size={14} />
-          <span>Expertise & Tools</span>
-        </div>
-
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-3">
-          My{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
-            Skills
-          </span>
-        </h2>
-
-        <p className="text-gray-400 text-sm sm:text-base font-light">
-          Technologies and tools I use to bring ideas to life.
-        </p>
-      </motion.div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
-        {skills &&
-          skills.map((element, index) => {
-            return (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                whileHover={{ scale: 1.03, y: -4 }}
-                whileTap={{ scale: 0.98 }}
-                key={element._id}
-                className="group relative bg-white/[0.02] hover:bg-white/[0.05] backdrop-blur-xl border border-white/10 hover:border-emerald-500/40 p-6 rounded-[2rem] shadow-xl flex flex-col justify-center items-center gap-4 transition-all duration-300"
+        <motion.div
+          className="flex gap-6 w-max"
+          animate={{
+            x: isPaused ? undefined : ["0%", "-50%"],
+          }}
+          initial={{ x: "0%" }}
+          transition={{
+            ease: "linear",
+            duration: 25,
+            repeat: isPaused ? 0 : Infinity,
+            repeatType: "loop",
+          }}
+        >
+          {extendedSkills && extendedSkills.length > 0 ? (
+            extendedSkills.map((element, index) => (
+              <div
+                key={`${element._id}-${index}`}
+                className="group relative bg-white/[0.02] hover:bg-white/[0.05] backdrop-blur-xl border border-white/10 hover:border-emerald-500/40 p-6 rounded-[2rem] shadow-xl flex flex-col justify-center items-center gap-4 transition-all duration-300 w-36 sm:w-44 shrink-0 hover:-translate-y-1 cursor-pointer"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-[2rem] pointer-events-none" />
 
-                <div className="relative z-10 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center p-2 rounded-2xl bg-white/5 border border-white/5 group-hover:border-white/20 transition-colors">
+                <div className="relative z-10 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center p-2 rounded-2xl bg-white/5 border border-white/5 group-hover:border-white/25 transition-colors">
                   <img
                     src={element.svg && element.svg.url}
                     alt={element.title || "skill"}
@@ -73,12 +81,17 @@ const Skills = () => {
                   />
                 </div>
 
-                <p className="relative z-10 text-gray-300 group-hover:text-white text-sm sm:text-base font-semibold text-center tracking-wide transition-colors">
+                <p className="relative z-10 text-gray-300 group-hover:text-white text-sm sm:text-base font-semibold text-center tracking-wide transition-colors truncate w-full">
                   {element.title}
                 </p>
-              </motion.div>
-            );
-          })}
+              </div>
+            ))
+          ) : (
+            <div className="text-center py-10 text-gray-400 text-sm w-full">
+              Loading skills...
+            </div>
+          )}
+        </motion.div>
       </div>
     </div>
   );

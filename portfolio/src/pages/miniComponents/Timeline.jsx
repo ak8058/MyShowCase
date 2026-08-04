@@ -35,7 +35,7 @@ const Timeline = () => {
       {/* DESKTOP RIGHT SIDE VERTICAL TEXT */}
       <div className="hidden lg:flex flex-col items-center absolute top-1/2 -translate-y-1/2 -right-8 xl:-right-12 z-20">
         <span className="bg-[#1a1443] w-fit text-white rotate-90 p-2 px-5 text-base font-semibold tracking-wider rounded-md mb-12 shadow-lg">
-          ABOUT ME
+          EXPERIENCES
         </span>
         <span className="h-32 w-[2px] bg-[#1a1443]"></span>
       </div>
