@@ -12,7 +12,9 @@ const Footer = () => {
 
     if (!hasVisited) {
       // Naya visitor hai, toh count 1 se badha do
-      fetch("http://localhost:4000/api/v1/visitor/increment")
+      fetch(
+        "https://myshowcase-backend-muy8.onrender.com/api/v1/visitor/increment",
+      )
         .then((res) => res.json())
         .then((data) => {
           if (data.success) {
@@ -25,7 +27,7 @@ const Footer = () => {
         );
     } else {
       // Purana visitor hai, sirf current count lao
-      fetch("http://localhost:4000/api/v1/visitor/get")
+      fetch("https://myshowcase-backend-muy8.onrender.com/api/v1/visitor/get")
         .then((res) => res.json())
         .then((data) => {
           if (data.success) {
