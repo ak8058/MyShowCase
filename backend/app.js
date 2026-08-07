@@ -11,6 +11,7 @@ import messageRouter from "./routes/messageRouter.js";
 import skillRouter from "./routes/skillRouter.js";
 import softwareApplicationRouter from "./routes/softwareApplicationRouter.js";
 import projectRouter from "./routes/projectRouter.js";
+import { visitorRouter } from "./routes/visitorRouter.js";
 
 const app = express();
 dotenv.config();
@@ -20,7 +21,7 @@ app.use(
     origin: [process.env.PORTFOLIO_URL, process.env.DASHBOARD_URL],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
-  })
+  }),
 );
 
 app.use(cookieParser());
@@ -31,7 +32,7 @@ app.use(
   fileUpload({
     useTempFiles: true,
     tempFileDir: "/tmp/",
-  })
+  }),
 );
 
 app.use("/api/v1/user", userRouter);
@@ -40,6 +41,7 @@ app.use("/api/v1/message", messageRouter);
 app.use("/api/v1/skill", skillRouter);
 app.use("/api/v1/softwareapplication", softwareApplicationRouter);
 app.use("/api/v1/project", projectRouter);
+app.use("/api/v1/visitor", visitorRouter);
 
 dbConnection();
 app.use(errorMiddleware);
